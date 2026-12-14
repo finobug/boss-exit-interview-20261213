@@ -76,6 +76,7 @@ def write_atomically(destination: Path, text: str) -> None:
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temp_path, destination)
+        os.chmod(destination, 0o644)  # grader reads output as another user
         temp_path = None
     finally:
         if temp_path is not None:
