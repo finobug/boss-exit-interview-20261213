@@ -18,7 +18,12 @@ DEFAULT_DESTINATION = Path("/output/entry.txt")
 
 
 def validate_text(text: str, limit: int = LIMIT) -> None:
-    """Raise ``ValueError`` unless *text* is a single line within *limit*."""
+    """Raise ``ValueError`` unless *text* is a single line within *limit*.
+
+    Checks run cheapest-first: type and emptiness, then length, then
+    line breaks and surrounding whitespace. The entry text itself is
+    never modified here; validation only accepts or rejects it.
+    """
     if not isinstance(text, str):
         raise ValueError(f"entry text must be str, got {type(text).__name__}")
     if not text:
